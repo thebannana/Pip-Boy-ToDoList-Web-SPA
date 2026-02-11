@@ -1,0 +1,150 @@
+<!--Introduction (Terminal)-->
+<!--suppress ALL -->
+<div class="content-intro terminal-bg">
+  <div class="button-container">
+    <div class="button-outline" (click)="onStartExperience()">
+      <p>START EXPERIENCE</p>
+    </div>
+  </div>
+
+  <pre class="intro-terminal-text" style="z-index: 5">
+    {{ _textWriter.introText }}{{ _textWriter.showCursor ? '█' : '' }}
+  </pre>
+</div>
+
+<!--Main page-->
+<div class="content-main terminal-text">
+
+  <div class="mute-button-container" (click)="muteAudioToggle()">
+    <p>{{mutedAudio ? "Unmute audio" : "Mute audio"}}</p>
+  </div>
+
+  <div class="skip-intro-container" (click)="skipIntroToggle()">
+    <p>Skip Intro ({{ skipIntro ? 'On' : 'Off' }})</p>
+  </div>
+
+  <div class="credits">
+    <p>Website made by Denis Kundo / Kallox</p>
+    <p><a class="intro-terminal-text" href="https://wizoffab.artstation.com">3D model by: Julien Schoots</a></p>
+  </div>
+
+  <div class="pipboy-button-start" (click)="pipBoyStarted()">
+    <p>{{this._pipBoy.isWorking ? "Exit PipBoy" : "Enter PipBoy"}}</p>
+  </div>
+
+  <div class="header">
+    <div class="title intro-terminal-text">
+      <pre>{{_textWriter.introText}}{{ _textWriter.showCursor ? '█' : '' }}</pre>
+    </div>
+  </div>
+
+  @if (_pipBoy.isWorking){
+    <div class="pipboy-interface-container">
+      <div class="pipboy-screen">
+        <img src="../../../assets/images/pipboy.gif" class="pipboy-gif">
+        <div class="pipboy-copyright">
+          <pre>
+             ROBCO INDUSTRIES (TM) PIPBOY PROTOCOL v12.47\n
+            (C) 2077 ROBCO INDUSTRIES - ALL RIGHTS RESERVED
+          </pre>
+        </div>
+        <div class="pipboy-header">
+          <div  [classList]="_pipBoy.currentTab=='tasks' ? 'pipboy-header-button active' : 'pipboy-header-button'" (click)="openTasksTab()"><p>TASKS</p></div>
+          <div  [classList]="_pipBoy.currentTab=='completedTasks' ? 'pipboy-header-button active' : 'pipboy-header-button'" (click)="openCompletedTasksTab()"><p>COMPLETED TASKS</p></div>
+        </div>
+        <div class="pipboy-main-body">
+
+          @if (_pipBoy.taskList.length == 0 && _pipBoy.completedTaskList.length == 0){
+          <p>Seems to be dry as the Mojave Desert</p>
+          } @else {
+            @if (_pipBoy.currentTab == "tasks") {
+              @if(_pipBoy.taskList.length == 0){
+                <p>No tasks dweller, go fetch some...</p>
+              }
+
+              @for (task of _pipBoy.taskList; track task.id) {
+                <div class="pipboy-main-body-content-task" (click)="checkTask(task, $event)">
+                  <input type="checkbox" class="pipboy-checkbox" [checked]="task.isFinished"/>
+                  <p> {{task.taskText}}</p>
+
+                  <img
+                    class="pipboy-main-body-content-task-more"
+                    src="assets/svgs/three-dots.svg"
+                    (click)="toggleMoreMenu($event); $event.stopPropagation()"
+                    alt="More" />
+
+                  <div class="pipboy-more-menu">
+                    <div (click)="editTask(task); $event.stopPropagation()">Edit</div>
+                    <div (click)="deleteTask(task); $event.stopPropagation()">Delete</div>
+                  </div>
+                </div>
+              }
+            }
+
+            @if (_pipBoy.currentTab == "completedTasks") {
+
+              @if(_pipBoy.completedTaskList.length == 0){
+                <p>No completed tasks dweller, go finish some...</p>
+              }
+
+              @for (completedTask of _pipBoy.completedTaskList; track completedTask.id) {
+                <div class="pipboy-main-body-content-task" (click)="checkTask(completedTask, $event)">
+                  <input type="checkbox" class="pipboy-checkbox" [checked]="completedTask.isFinished"/>
+                  <p class="crossed-decoration">{{completedTask.taskText}}</p>
+
+                  <img
+                    class="pipboy-main-body-content-task-more"
+                    src="assets/svgs/three-dots.svg"
+                    (click)="toggleMoreMenu($event); $event.stopPropagation()"
+                    alt="More" />
+
+                  <div class="pipboy-more-menu">
+                    <div (click)="editTask(completedTask); $event.stopPropagation()">Edit</div>
+                    <div (click)="deleteTask(completedTask); $event.stopPropagation()">Delete</div>
+                  </div>
+                </div>
+              }
+            }
+          }
+        </div>
+
+        @if (isLoading) {
+          <div class="pipboy-loading-container">
+            <div class="pipboy-loading-spinner"></div>
+          </div>
+        }
+
+        <div class="pipboy-footer">
+          <form [formGroup]="inputFormGroup">
+            <input formControlName="input" type="text" class="pipboy-footer-input" placeholder="Destory the Enclave Oilrig..." />
+          </form>
+
+          @if (editingTask){
+            <div
+              class="pipboy-footer-action cancel terminal-red"
+              (click)="cancelEdit()"
+            >
+              <p>x</p>
+            </div>
+          }
+
+          <div class="pipboy-footer-submit-task" (click)="addTask()">
+            <p>+</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="main-body">
+      <div class="canvas-container">
+        <ngt-canvas
+          [shadows]="true"
+          [camera]="{ position: [5, 5, 0] }"
+          [lookAt]="[0, 0, 0]">
+          <app-scene-graph *canvasContent />
+        </ngt-canvas>
+      </div>
+  </div>
+</div>
+

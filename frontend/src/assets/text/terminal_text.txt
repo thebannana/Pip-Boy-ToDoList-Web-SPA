@@ -1,0 +1,48 @@
+    ROBCO INDUSTRIES (TM) TERMLINK PROTOCOL v12.47
+    (C) 2077 ROBCO INDUSTRIES - ALL RIGHTS RESERVED
+
+    Uncompressing RBIOS... done, booting the kernel.
+    [    0.000000] Booting RobCo Termlink on RIT-V300 CPU 0x0
+
+    [    0.000000] Initializing fission subsys power
+    [    0.000000] Initializing cgroup subsys radmon
+    [    0.000000] Initializing Vault-Tec cryo subsys
+
+    [    0.000000] RBIOS version 4.02.08.00 (RB1@ROBCO-SRV1)
+    (gcc version 4.7.2 20751215 (prerelease) (ROBCO GCC 2075.12)) #538 PREEMPT Wed Oct 15 09:47:22 PST 2077
+
+    [    0.000000] CPU: RobCo 2077-compatible processor [RBC0fb767] revision 7 (RBCv7), cr=00c5387d
+    [    0.000000] CPU: PIPT / VIPT nonaliasing data cache, VIPT nonaliasing instruction cache
+    [    0.000000] Machine model: RobCo Industries Termlink Server-1
+
+    [    0.000000] cma: Reserved 16 KiB at 0x0ff80000 for holotape buffer
+    [    0.000000] Memory policy: Data cache writeback
+    [    0.000000] Built 1 zonelists in Vault order. Total pages: 4096
+
+    [    0.000001] Kernel command line: term.disp=80x24 rad.level=high
+    vault.id=101 power.fission=32% console=ttyRCO0,9600
+    root=/dev/holotape0 rootfstype=rbco rootwait
+
+    [    0.000002] PID hash table entries: 256 (order: 0, 1024 bytes)
+    [    0.000003] Dentry cache hash table entries: 1024 (order: 2, 4096 bytes)
+    [    0.000004] Inode-cache hash table entries: 512 (order: 1, 2048 bytes)
+
+    [    0.000005] Memory: 56K/64K available (28K kernel code, 8K rwdata,
+    12K rodata, 4K init, 12K bss, 8K reserved)
+
+    [    0.000006] Loading Vault-Tec Overseer modules... done
+    [    0.000007] Mounting holotape filesystem /dev/holotape0... done
+    [    0.000008] Fission core interface: 32% capacity - WARNING
+    [    0.000009] Cryogenic pod status: 37/128 active
+    [    0.000010] Radiation sensors: HIGH - safety thresholds ignored
+
+    [    0.000011] Security checksums: VALIDATED
+    [    0.000012] Terminal interface RIT-V300: ONLINE
+    [    0.000013] Phosphor emulation: ACTIVE
+    [    0.000014] Keyboard listener: READY
+
+    [    0.001000] RBIOS core modules: LOADED
+    [    0.002000] RobCo Industries (TM) Termlink Protocol: ACTIVE
+
+    ROBCO TERMLINK READY
+    >_

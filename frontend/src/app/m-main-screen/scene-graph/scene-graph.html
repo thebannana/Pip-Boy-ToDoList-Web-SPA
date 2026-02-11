@@ -1,0 +1,52 @@
+  <!--suppress JSAnnotator -->
+
+  <ngt-ambient-light [intensity]="1" color="darkgreen"/>
+
+  <ngt-directional-light
+    [intensity]="1"
+    [position]="[5, 5, 5]"
+    [castShadow]="true"
+    color="green"/>
+
+  <ngt-point-light
+    [intensity]="5"
+    [position]="[0,3,5]"
+    color="darkgreen"/>
+
+  <ngt-point-light
+    [intensity]="10"
+    [position]="[0,-3,-5]"
+    color="green"/>
+
+  <ngt-spot-light
+    [intensity]="1"
+    [position]="[0,-5,10]"
+    [angle]="0.5"
+    [penumbra]="1"
+    [decay]="0"/>
+
+  <ngt-spot-light
+    [intensity]="5"
+    [position]="[0,-5,-10]"
+    [angle]="0.5"
+    [penumbra]="1"
+    [decay]="0"
+    color="green"/>
+
+  <ngts-environment-cube [options]="{ preset: 'night', background: false }" />
+
+  <ngt-scene>
+    <ngts-center>
+      <ngt-mesh #mesh >
+        <ngt-group>
+            <ngt-primitive *args="[gltf.scene()]" [parameters]="{scale: 1.0}"/>
+        </ngt-group>
+      </ngt-mesh>
+    </ngts-center>
+  </ngt-scene>
+
+  <ngtp-effect-composer>
+    <ngtp-bloom [options]="{ luminanceThreshold: 0.6, luminanceSmoothing: 0.5, intensity: 1.2, mipmapBlur: true }"/>
+      <ngtp-hue-saturation [options]="{ hue: 0.5, saturation: 0.2 }" />
+    <ngtp-vignette [options]="{ offset: 0.5, darkness: 0.5 }" />
+  </ngtp-effect-composer>
