@@ -19,6 +19,9 @@ test/**/obj/
 # Logs
 logs/
 *.log
+npm-debug.log
+yarn-error.log
+testem.log
 
 # ASP.NET Core runtime
 *.runtimeconfig.dev.json
@@ -28,11 +31,11 @@ logs/
 secrets.json
 **/*.user.secrets
 
-# OS files
+# OS / System files
 .DS_Store
 Thumbs.db
 
-# Angular Frontend
+# Angular / Node Frontend
 **/node_modules/
 **/dist/
 **/build/
@@ -43,45 +46,44 @@ Thumbs.db
 **/connect.lock
 **/coverage/
 **/libpeerconnection.log*
+/dist
+/tmp
+/out-tsc
+/bazel-out
+/node_modules
+/coverage
+/libpeerconnection.log
+/typings
+__screenshots__/
 
 # Angular CLI
 .angular/
 
-# Dependencies
+# Dependency lock files
 **/package-lock.json
 **/yarn.lock
 **/pnpm-lock.yaml
 
 # Testing
-**/coverage/
 **/.nyc_output
 **/*.lcov
 
-# IDEs
+# IDEs and editors
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+!.vscode/mcp.json
 .history/
+.history/*
 .idea/
-*.swp
-*.swo
-*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
 
-# Environment files
-**/.env
-**/.env.local
-**/.env.*.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Runtime data
-pids
-*.seed
-*.pid.lock
-
-# Build artifacts
-*.min.js
-!src/**/*.min.js
+# Misc
+.sass-cache/
