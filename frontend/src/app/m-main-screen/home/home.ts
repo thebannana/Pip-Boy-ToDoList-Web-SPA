@@ -290,10 +290,6 @@ export class HomeComponent implements AfterViewInit, OnDestroy, OnInit {
       this._textWriter.text = text;
     })
 
-    this.http.get('assets/text/app_credits.txt', {responseType: 'text'}).subscribe(text => {
-      this._textWriter.introText += text;
-    })
-
     if (this._textWriter.typingInterval) {
       clearTimeout(this._textWriter.typingInterval);
     }

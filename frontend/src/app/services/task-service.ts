@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {MyConfig} from '../my-config';
+import {MyConfig} from '../env/my-config';
 import {Observable} from 'rxjs';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {TaskDto} from '../DTOs/task-dto'
