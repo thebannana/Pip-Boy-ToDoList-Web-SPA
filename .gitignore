@@ -6,7 +6,7 @@
 **/*.suo
 *.sln.doc
 *.cache
-*.vs/
+**/.vs/
 .vs/
 .vscode-test/
 test/**/bin/
@@ -19,9 +19,9 @@ test/**/obj/
 # Logs
 logs/
 *.log
-npm-debug.log
-yarn-error.log
-testem.log
+npm-debug.log*
+yarn-error.log*
+testem.log*
 
 # ASP.NET Core runtime
 *.runtimeconfig.dev.json
@@ -39,22 +39,16 @@ Thumbs.db
 **/node_modules/
 **/dist/
 **/build/
-**/.angular/cache
-**/.angular/cache-*/
+**/.angular/
 **/out-tsc/
-**/.sass-cache
+**/.sass-cache/
 **/connect.lock
 **/coverage/
 **/libpeerconnection.log*
-/dist
-/tmp
-/out-tsc
-/bazel-out
-/node_modules
-/coverage
-/libpeerconnection.log
-/typings
-__screenshots__/
+**/tmp/
+**/bazel-out/
+**/typings/
+**/__screenshots__/
 
 # Angular CLI
 .angular/
@@ -65,24 +59,23 @@ __screenshots__/
 **/pnpm-lock.yaml
 
 # Testing
-**/.nyc_output
+**/.nyc_output/
 **/*.lcov
 
 # IDEs and editors
-.vscode/*
+**/.vscode/
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/mcp.json
-.history/
-.history/*
+**/.history/
 .idea/
 .project
 .classpath
 .c9/
 *.launch
-.settings/
+**/.settings/
 *.sublime-workspace
 
 # Misc
