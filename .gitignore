@@ -1,0 +1,87 @@
+# ASP.NET Core
+**/bin/
+**/obj/
+**/Properties/launchSettings.json
+**/*.user
+**/*.suo
+*.sln.doc
+*.cache
+*.vs/
+.vs/
+.vscode-test/
+test/**/bin/
+test/**/obj/
+
+# Entity Framework Migrations
+**/*Migrations/*.cs
+!/Migrations/**/*.cs
+
+# Logs
+logs/
+*.log
+
+# ASP.NET Core runtime
+*.runtimeconfig.dev.json
+!packages/build.config
+
+# User secrets
+secrets.json
+**/*.user.secrets
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Angular Frontend
+**/node_modules/
+**/dist/
+**/build/
+**/.angular/cache
+**/.angular/cache-*/
+**/out-tsc/
+**/.sass-cache
+**/connect.lock
+**/coverage/
+**/libpeerconnection.log*
+
+# Angular CLI
+.angular/
+
+# Dependencies
+**/package-lock.json
+**/yarn.lock
+**/pnpm-lock.yaml
+
+# Testing
+**/coverage/
+**/.nyc_output
+**/*.lcov
+
+# IDEs
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment files
+**/.env
+**/.env.local
+**/.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Runtime data
+pids
+*.seed
+*.pid.lock
+
+# Build artifacts
+*.min.js
+!src/**/*.min.js
