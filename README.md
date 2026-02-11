@@ -52,6 +52,12 @@ dotnet run
 ```
 
 Configure the database connection in `appsettings.json`.
+If needed, create migration and update the database.
+
+```bash
+Add-Migration <name>
+Update-Database
+```
 
 ### Frontend
 ```bash
